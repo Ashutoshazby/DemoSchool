@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Builds
+dist/
+**/dist/
+build/
+
+# Environment & Secrets
+.env
+**/.env
+!.env.example
+
+# Local SQLite DB & Uploads
+backend/prisma/*.db
+backend/prisma/*.db-journal
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

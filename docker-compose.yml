@@ -1,0 +1,15 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: demo-school-postgres
+    environment:
+      POSTGRES_USER: demoschool
+      POSTGRES_PASSWORD: demoschool_password
+      POSTGRES_DB: demoschool_erp
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
