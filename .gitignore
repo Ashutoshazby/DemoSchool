@@ -12,7 +12,8 @@ build/
 **/.env
 !.env.example
 
-# Local SQLite DB & Uploads
+# Local SQLite DB & Uploads & Netlify state
+.netlify/
 backend/prisma/*.db
 backend/prisma/*.db-journal
 backend/uploads/*
