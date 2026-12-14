@@ -122,13 +122,13 @@ export function DashboardPage() {
         />
       </div>
 
-      {/* Compact Secondary Operational Strip (replaces monotonous 12-card grid) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 rounded-xl border border-slate-200/90 bg-white">
+      {/* Compact Secondary Operational Strip (seamless hairline grid across all breakpoints) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-px bg-slate-200/80 rounded-xl overflow-hidden border border-slate-200/90">
         {secondaryMetrics.map((m) => (
           <Link
             key={m.label}
             to={m.to}
-            className="px-4 py-3 hover:bg-slate-50/80 transition first:rounded-l-xl last:rounded-r-xl"
+            className="bg-white px-4 py-3 hover:bg-slate-50 transition"
           >
             <p className="text-[11px] font-medium text-slate-500">{m.label}</p>
             <p className="mt-1 text-base font-bold text-[#0B1F3A] tabular-nums">{m.value}</p>

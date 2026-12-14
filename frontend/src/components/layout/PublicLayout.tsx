@@ -90,25 +90,39 @@ export function PublicLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+          <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5 shadow-lg">
             {navLinks.map((n) => (
-              <Link
+              <NavLink
                 key={n.to}
                 to={n.to}
+                end={n.to === '/'}
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className={({ isActive }) =>
+                  `block rounded-lg px-3.5 py-2.5 text-sm font-medium ${
+                    isActive ? 'bg-sky-50 text-[#0f294a] font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                  }`
+                }
               >
                 {n.label}
-              </Link>
+              </NavLink>
             ))}
-            <Link
-              to={user ? '/erp/dashboard' : '/login'}
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#0f294a] px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              <LogIn className="h-4 w-4" />
-              {user ? 'Open ERP Portal' : 'Portal Login'}
-            </Link>
+            <div className="pt-2 grid grid-cols-2 gap-2">
+              <Link
+                to="/admissions"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center rounded-lg border border-[#0f294a]/20 bg-sky-50 px-3 py-2.5 text-sm font-semibold text-[#0f294a]"
+              >
+                Enquire Now
+              </Link>
+              <Link
+                to={user ? '/erp/dashboard' : '/login'}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center gap-1.5 rounded-lg bg-[#0f294a] px-3 py-2.5 text-sm font-semibold text-white"
+              >
+                <LogIn className="h-4 w-4" />
+                {user ? 'ERP Portal' : 'ERP Login'}
+              </Link>
+            </div>
           </div>
         )}
       </header>

@@ -112,13 +112,23 @@ export function LoginPage() {
       </div>
 
       {/* Right Login Panel */}
-      <div className="lg:col-span-7 flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 bg-[#F6F8FB]">
+      <div className="lg:col-span-7 flex flex-col justify-center px-4 py-8 sm:px-12 lg:px-16 bg-[#F6F8FB]">
         <div className="mx-auto w-full max-w-md">
-          <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#0B1F3A] mb-8">
+          <div className="lg:hidden mb-6 flex items-center gap-3 rounded-xl bg-[#0B1F3A] p-4 text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#0B1F3A]">
+              <GraduationCap className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-sm font-bold leading-none">Demo School ERP</p>
+              <p className="text-[11px] text-sky-200 mt-1">Session 2026–2027 • Role-Based Portal</p>
+            </div>
+          </div>
+
+          <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#0B1F3A] mb-6">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Demo School Website
           </Link>
 
-          <div className="rounded-xl border border-slate-200/90 bg-white p-7 sm:p-8 shadow-xs">
+          <div className="rounded-xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-xs">
             <h1 className="text-xl font-bold text-[#0B1F3A]">Sign in to your account</h1>
             <p className="text-xs text-slate-500 mt-1 mb-6">Enter your school credentials to access your role workspace.</p>
 
@@ -197,7 +207,7 @@ export function LoginPage() {
               <ChevronDown className={`h-4 w-4 text-slate-400 transition ${showDemo ? 'rotate-180' : ''}`} />
             </button>
             {showDemo && (
-              <div className="border-t border-slate-100 p-3 grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto">
+              <div className="border-t border-slate-100 p-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-60 overflow-y-auto">
                 {DEMO_ACCOUNTS.map((acc) => (
                   <button
                     key={acc.email}

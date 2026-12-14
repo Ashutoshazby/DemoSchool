@@ -53,9 +53,9 @@ export function HomePage() {
       {/* Editorial Hero with Real Campus Photography */}
       <section className="relative bg-[#0B1F3A] text-white overflow-hidden">
         {/* Centered Inset Looping Announcement Ticker (~4in margin on both ends) */}
-        <div className="pt-5 px-6">
+        <div className="pt-4 sm:pt-5 px-4 sm:px-6">
           <div className="mx-auto max-w-xl rounded-full border border-sky-400/25 bg-white/[0.06] py-1.5 px-3 overflow-hidden marquee-fade">
-            <div className="animate-marquee text-xs font-medium text-sky-200">
+            <div className="animate-marquee text-[11px] sm:text-xs font-medium text-sky-200">
               {[0, 1, 2, 3].map((i) => (
                 <span key={i} className="inline-flex items-center gap-2 pr-10 whitespace-nowrap">
                   <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0" />
@@ -66,30 +66,30 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-12 lg:pb-20 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-20 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-white">
               {hero.title || 'Nurturing Curious Minds & Future Leaders'}
             </h1>
             <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
               {hero.subtitle || school?.tagline} — An established K-12 institution combining CBSE academic depth with modern STEM laboratories, athletics, and individualized faculty mentorship.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
               <Link
                 to="/admissions"
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-400 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-400 transition"
               >
                 {hero.body?.ctaPrimary || 'Apply for Admission'} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition"
               >
                 ERP Portal Login
               </Link>
             </div>
 
-            <div className="grid grid-cols-4 gap-4 pt-6 border-t border-white/15">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-white/15">
               {(hero.body?.highlights || []).map((h: any) => (
                 <div key={h.label}>
                   <p className="text-xl sm:text-2xl font-bold text-white tabular-nums">{h.value}</p>
@@ -100,7 +100,7 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/3]">
+            <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/10] sm:aspect-[4/3]">
               <img
                 src="/images/campus-hero.jpg"
                 alt="Demo School Campus Architecture"
