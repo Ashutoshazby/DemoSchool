@@ -50,11 +50,23 @@ export function ReportsPage() {
 
   const handleExportCsv = async () => {
     const token = localStorage.getItem('ds_token');
-    const res = await fetch(`/api/reports/${selectedType}?format=csv${classId ? `&classId=${classId}` : ''}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    const text = await res.text();
-    downloadCsvBlob(`${selectedType}-report.csv`, text);
+    try {
+      const res = await fetch(`/api/reports/${selectedType}?format=csv${classId ? `&classId=${classId}` : ''}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('text/csv')) {
+        const text = await res.text();
+        downloadCsvBlob(`${selectedType}-report.csv`, text);
+        return;
+      }
+    } catch {}
+    if (report?.headers && report?.rows) {
+      const csv = [report.headers, ...report.rows]
+        .map((r: any[]) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+      downloadCsvBlob(`${selectedType}-report.csv`, csv);
+    }
   };
 
   const filteredRows = (report?.rows || []).filter((r: any[]) =>

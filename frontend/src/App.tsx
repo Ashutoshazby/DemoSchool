@@ -3,6 +3,35 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './lib/auth';
 import { LoadingSpinner } from './components/ui';
 
+class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean; message: string }> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error.message };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+          <div className="max-w-md rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+            <h2 className="text-lg font-bold text-[#0B1F3A]">Something went wrong</h2>
+            <p className="mt-2 text-xs text-slate-500">{this.state.message}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="mt-4 rounded-lg bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+            >
+              Reload Page
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 import { PublicLayout } from './components/layout/PublicLayout';
 import { ErpLayout } from './components/layout/ErpLayout';
 
@@ -52,8 +81,9 @@ function ProtectedRoute({ permission, children }: { permission?: string; childre
 
 export function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <ErrorBoundary>
+      <AuthProvider>
+        <BrowserRouter>
         <Routes>
           {/* Public School Website */}
           <Route element={<PublicLayout />}>
@@ -102,6 +132,7 @@ export function App() {
         </Routes>
       </BrowserRouter>
     </AuthProvider>
+    </ErrorBoundary>
   );
 }
 

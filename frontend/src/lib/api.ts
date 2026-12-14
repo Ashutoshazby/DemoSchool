@@ -1,3 +1,5 @@
+import { demoFallbackRequest } from './demoFallback';
+
 const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 export class ApiError extends Error {
@@ -20,22 +22,35 @@ export async function apiFetch<T = any>(path: string, options: RequestInit = {})
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(`${BASE_URL}${path}`, { ...options, headers });
-  const text = await res.text();
-  let data: any = {};
   try {
-    data = text ? JSON.parse(text) : {};
-  } catch {
-    data = { raw: text };
-  }
+    const res = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+    const contentType = res.headers.get('content-type') || '';
 
-  if (!res.ok) {
-    if (res.status === 401 && !path.includes('/auth/login')) {
-      localStorage.removeItem('ds_token');
+    // When deployed statically on Netlify without a backend server, SPA rewrite returns 200 text/html for /api/*
+    if (contentType.includes('text/html')) {
+      return await demoFallbackRequest<T>(path, options);
     }
-    throw new ApiError(data.error || `Request failed (${res.status})`, res.status, data.details);
+
+    const text = await res.text();
+    let data: any = {};
+    try {
+      data = text ? JSON.parse(text) : {};
+    } catch {
+      data = { raw: text };
+    }
+
+    if (!res.ok) {
+      if (res.status === 401 && !path.includes('/auth/login')) {
+        localStorage.removeItem('ds_token');
+      }
+      throw new ApiError(data.error || `Request failed (${res.status})`, res.status, data.details);
+    }
+    return data as T;
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    // Fallback gracefully if no backend server is reachable
+    return await demoFallbackRequest<T>(path, options);
   }
-  return data as T;
 }
 
 export const api = {
